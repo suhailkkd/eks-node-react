@@ -1,0 +1,13 @@
+# Local run: docker compose up --build  ->  http://localhost:8080
+services:
+  backend:
+    build: ./backend
+    environment:
+      PORT: "3000"
+      APP_VERSION: local
+  frontend:
+    build: ./frontend
+    ports:
+      - "8080:8080"
+    depends_on:
+      - backend
